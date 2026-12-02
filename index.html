@@ -193,18 +193,20 @@ async function fetchOne(term){
   return j.results.slice(0,12).map(a=>({type:cat,id:a.id,title:a.name||a.title,year:(a.first_air_date||a.release_date||'').slice(0,4),
     overview:a.overview||'Özet bulunamadı.',poster:a.poster_path?'https://image.tmdb.org/t/p/w185'+a.poster_path:'',score:a.vote_average?+a.vote_average.toFixed(1):null,seasons:1}));
 }
+const cache=new Map();
 async function live(q,id){
-  const nq=norm(q),toks=nq.split(' ').filter(t=>t.length>=3).sort((a,b)=>b.length-a.length);
-  const terms=[q];
-  if(toks[0]){terms.push(...toks);for(let l=toks[0].length-1;l>=4;l--)terms.push(toks[0].slice(0,l))}
-  const seen=new Map();let tries=0;
-  for(const t of [...new Set(terms)]){
-    if(id!==reqId||tries++>=5)break;
-    for(const x of await fetchOne(t))if(!seen.has(x.type+x.id))seen.set(x.type+x.id,x);
-    if(seen.size>=6)break;
+  const ck=cat+'|'+norm(q);
+  if(cache.has(ck))return cache.get(ck);
+  let all=await fetchOne(q);
+  if(!all.length&&id===reqId){
+    const t=norm(q).split(' ').filter(x=>x.length>=3).sort((a,b)=>b.length-a.length);
+    const terms=[];
+    if(t[0]){terms.push(...t.slice(0,2));for(const l of [t[0].length-1,t[0].length-2,4])if(l>=4&&l<t[0].length)terms.push(t[0].slice(0,l))}
+    const res=await Promise.all([...new Set(terms)].slice(0,4).map(x=>fetchOne(x).catch(()=>[])));
+    const seen=new Map();res.flat().forEach(x=>seen.set(x.type+x.id,x));all=[...seen.values()];
   }
-  const all=[...seen.values()],ranked=rank(all,q);
-  return ranked.length?ranked:all.slice(0,12);
+  const ranked=rank(all,q),out=ranked.length?ranked:all.slice(0,12);
+  cache.set(ck,out);return out;
 }
 let reqId=0;
 async function search(){
