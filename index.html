@@ -3,355 +3,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paket Servis Net Ciro Takibi</title>
-<!-- Supabase JS SDK (yüklenemezse otomatik olarak REST API kullanılır) -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<title>İzleme Listem</title>
 <style>
-:root{
-  --bg:#16121a; --surface:#201a26; --surface2:#2a2231; --line:#3a3043;
-  --text:#f3ecf6; --muted:#a99db3; --gold:#f2b84b; --good:#7bd88f; --bad:#ff7a7a;
-  --ty:#ff6a2b; --ys:#fa2d6c;
-  --font:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-}
+:root{--bg:#f5f2ea;--card:#fff;--tx:#1a1814;--mu:#7a7365;--ac:#9a7424;--ac2:#c9a45c;--ok:#2f8f6b;--bd:#e6dfce;--dg:#c0392b;--on:#fff}
+:root[data-theme=dark]{--bg:#0a0a0c;--card:#131318;--tx:#ece8df;--mu:#8f8a7d;--ac:#c9a45c;--ac2:#e8cf94;--bd:#26262d;--on:#14110a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;padding:20px 16px 60px}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font-size:1.6rem;margin:0 0 4px}
-h2{font-size:1.05rem;margin:0 0 14px}
-.sub{color:var(--muted);margin:0 0 22px}
-.grid{display:grid;gap:14px}
-.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:22px}
-.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-bottom:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card:empty{display:none}
-.cards:not(:has(.card:not(:empty))){display:none}
-.period{color:var(--muted);font-size:.9rem;margin-bottom:10px}
-.big{font-size:1.9rem;font-weight:700;color:var(--gold);letter-spacing:-.5px}
-.lbl{color:var(--muted);font-size:.82rem}
-.row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.brut{margin:8px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.brut b{font-size:1.1rem}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.ty{background:var(--ty)} .ys{background:var(--ys)}
-label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
-input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 16px}
-.primary{background:var(--gold);color:#241a05;font-weight:700;width:100%;margin-top:14px}
-.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
-.del{background:transparent;color:var(--bad);border:1px solid var(--bad);padding:5px 10px;font-size:.85rem}
-.preview{margin-top:14px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px}
-.preview .net{display:flex;justify-content:space-between;font-weight:700;color:var(--good);border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
-.rates h3{margin:12px 0 0;font-size:.95rem}
-#msg{position:sticky;top:10px;z-index:5;margin-bottom:16px;padding:12px 14px;border-radius:10px;display:none;font-weight:600}
-#msg.ok{display:block;background:#18341f;border:1px solid var(--good);color:var(--good)}
-#msg.err{display:block;background:#3b1b1b;border:1px solid var(--bad);color:var(--bad)}
-#msg.info{display:block;background:var(--surface2);border:1px solid var(--line);color:var(--text)}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-th{color:var(--muted);font-weight:600;font-size:.85rem}
-td.net{color:var(--good);font-weight:600}
-td.ded{color:var(--bad)}
-.empty{color:var(--muted);text-align:center;padding:20px}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--ac) 14%,transparent),transparent),var(--bg);color:var(--tx);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 24px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--bd)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;margin:0;letter-spacing:.22em;font-weight:500}
+h1 em{font-style:normal;color:var(--ac)}
+.logo{color:var(--ac);margin-right:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:7px 14px;transition:.2s}
+button:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
+button:disabled{opacity:.4;cursor:default}
+.pri{background:linear-gradient(135deg,var(--ac2),var(--ac));border-color:var(--ac);color:var(--on);font-weight:600;letter-spacing:.04em}
+.pri:hover:not(:disabled){color:var(--on);filter:brightness(1.1)}
+main{max-width:1000px;margin:0 auto;padding:22px 18px 60px}
+.tabs{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:22px;border-bottom:1px solid var(--bd)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 2px;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--mu)}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cat{border-radius:999px;font-size:.8rem;letter-spacing:.06em;padding:6px 18px}
+.cat.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.cat.on:hover{color:var(--on)}
+.sbar{display:flex;gap:10px;margin-bottom:12px}
+input[type=text],input[type=search],input[type=password]{flex:1;padding:13px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;min-width:0;outline:none;transition:.2s}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+details{margin-bottom:14px;color:var(--mu);font-size:.82rem}
+summary{cursor:pointer;letter-spacing:.05em}
+details input{margin-top:8px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:flex;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;position:relative;transition:.2s}
+.card:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.card.next{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 10px 40px -12px color-mix(in srgb,var(--ac) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 9%,var(--card)),var(--card))}
+.poster{width:82px;min-width:82px;height:120px;border-radius:6px;background:var(--bd) center/cover;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--ac);border:1px solid var(--bd)}
+.info{flex:1;min-width:0}
+.t{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0 0 3px;font-size:1.02rem;letter-spacing:.01em}
+.meta{color:var(--mu);font-size:.74rem;margin-bottom:5px;letter-spacing:.05em;text-transform:uppercase}
+.ov{font-size:.8rem;line-height:1.45;color:var(--mu);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 8px}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);border-radius:4px;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;margin-bottom:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row button{padding:4px 10px;font-size:.78rem}
+.seas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seas label,.main-chk{font-size:.78rem;display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--bd);border-radius:6px;padding:3px 9px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--ac);width:15px;height:15px}
+.add{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;font-size:1.3rem;padding:0;background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);border-color:var(--ac)}
+.add:hover:not(:disabled){color:var(--on);filter:brightness(1.12)}
+.add.ok{background:transparent;color:var(--ok);border-color:var(--ok);width:auto;border-radius:18px;font-size:.76rem;padding:0 14px;opacity:1}
+.empty,.note{text-align:center;color:var(--mu);padding:30px 10px;letter-spacing:.03em}
+.note{padding:4px;font-size:.78rem;min-height:20px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ac);color:var(--on);font-weight:600;padding:11px 22px;border-radius:10px;transition:.3s;z-index:9;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:520px){header{padding:14px}h1{font-size:1rem;letter-spacing:.14em}.tabs{gap:16px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Paket Servis Net Ciro Takibi</h1>
-  <p class="sub">Trendyol Go ve Yemeksepeti satışlarının kesintilerden sonra cebinize kalan tutarı.</p>
-
-  <div id="msg" role="status" aria-live="polite"></div>
-
-  <!-- Özet kartları -->
-  <div class="grid cards">
-    <div class="card" id="c-gun"></div>
-    <div class="card" id="c-hafta"></div>
-    <div class="card" id="c-ay"></div>
-  </div>
-
-  <div class="grid two">
-    <!-- Ciro giriş formu -->
-    <div class="card">
-      <h2>Ciro girişi</h2>
-      <div class="f2">
-        <div><label for="tarih">Tarih</label><input type="date" id="tarih"></div>
-        <div><label for="platform">Platform</label>
-          <select id="platform"><option>Trendyol Go</option><option>Yemeksepeti</option></select></div>
-      </div>
-      <label for="brut">Brüt satış (₺)</label>
-      <input type="text" id="brut" inputmode="decimal" placeholder="Örn. 12500,50" autocomplete="off">
-      <div class="preview" id="preview"><span class="lbl">Brüt tutarı girince kesinti dökümü burada görünür.</span></div>
-      <button class="primary" id="kaydet">Kaydet</button>
-    </div>
-
-    <!-- Oran ayarları -->
-    <div class="card rates">
-      <h2>Oran ayarları</h2>
-      <h3><span class="dot ty"></span>Trendyol Go</h3>
-      <div class="f2">
-        <div><label for="ty_kom">Komisyon (%)</label><input type="text" inputmode="decimal" id="ty_kom"></div>
-        <div><label for="ty_kur">Kurye bedeli (%)</label><input type="text" inputmode="decimal" id="ty_kur"></div>
-      </div>
-      <h3><span class="dot ys"></span>Yemeksepeti</h3>
-      <div class="f2">
-        <div><label for="ys_kom">Komisyon (%)</label><input type="text" inputmode="decimal" id="ys_kom"></div>
-        <div><label for="ys_kur">Vale / kurye bedeli (%)</label><input type="text" inputmode="decimal" id="ys_kur"></div>
-      </div>
-      <p class="lbl">Stopaj sabittir: KDV hariç satışın %1'i. Oranlar bu tarayıcıda saklanır; kayıtlar girildiği andaki oranla hesaplanır.</p>
-      <button class="ghost" id="oranKaydet">Oranları kaydet</button>
-      <button class="ghost" id="oranSifirla">Varsayılana dön</button>
-    </div>
-  </div>
-
-  <!-- Son kayıtlar -->
-  <div class="card">
-    <h2>Son kayıtlar</h2>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Tarih</th><th>Platform</th><th>Brüt</th><th>Kesinti</th><th>Net</th><th></th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </div>
+<header><h1><span class="logo">◆</span>İZLEME <em>LİSTEM</em></h1><button id="theme" data-act="theme" title="Tema">◐</button></header>
+<main>
+<div class="tabs">
+  <button class="tab on" data-act="tab" data-v="search">Ara</button>
+  <button class="tab" data-act="tab" data-v="list">İzleme Listesi (<span id="cl">0</span>)</button>
+  <button class="tab" data-act="tab" data-v="done">İzlenenler (<span id="cd">0</span>)</button>
 </div>
 
+<section id="v-search">
+  <div class="cats">
+    <button class="cat on" data-act="cat" data-v="anime">Anime</button>
+    <button class="cat" data-act="cat" data-v="tv">Dizi</button>
+    <button class="cat" data-act="cat" data-v="movie">Film</button>
+  </div>
+  <div class="sbar">
+    <input type="search" id="q" placeholder="Film, dizi veya anime adı yazın…" autocomplete="off">
+    <button class="pri" data-act="search">Ara</button>
+  </div>
+  <details><summary>⚙️ Ayarlar (TMDB API anahtarı)</summary>
+    <input type="password" id="key" placeholder="TMDB API anahtarı (boş bırakılırsa demo veri kullanılır)">
+  </details>
+  <div id="note" class="note"></div>
+  <div id="results" class="grid"></div>
+</section>
+<section id="v-list" hidden><div id="list" class="grid" style="grid-template-columns:1fr"></div></section>
+<section id="v-done" hidden><div id="done" class="grid"></div></section>
+</main>
+<div id="toast"></div>
+
 <script>
-/* ============ 1) AYARLAR ============ */
-const SUPABASE_URL = "https://pifytocnfnowzgigjrrz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KuLAJDhKoilvgvE7XAlbTQ_nzV_4ubj";
-const TABLO = "platform_cirolari";
-const VARSAYILAN = {
-  "Trendyol Go": { kom: 13.8, kur: 24.6 },
-  "Yemeksepeti": { kom: 15.0, kur: 20.0 }
+const LS='izlemeListesi.v1';
+let S={list:[],done:[],key:'',theme:'dark'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+let cat='anime',results=[];
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TL={anime:'Anime',tv:'Dizi',movie:'Film'};
+const ICON={anime:'◆',tv:'◆',movie:'◆'};
+
+/* Demo veri (API yoksa / hata olursa) */
+const D=(type,id,title,year,seasons,score,overview)=>({type,id,title,year,seasons,score,overview,poster:''});
+const DEMO={
+anime:[D('anime',20,'Naruto',2002,1,8.0,'Genç bir ninja, köyünün en büyük Hokage\'si olmak için yola çıkar.'),
+D('anime',16498,'Shingeki no Kyojin',2013,4,8.6,'İnsanlık devasa Titanlara karşı duvarların ardında hayatta kalmaya çalışır.'),
+D('anime',1535,'Death Note',2006,1,8.6,'Bir lise öğrencisi, adı yazılan kişiyi öldüren gizemli bir defter bulur.'),
+D('anime',5114,'Fullmetal Alchemist: Brotherhood',2009,1,9.1,'İki kardeş, kaybettikleri bedenlerini geri almak için Felsefe Taşı\'nı arar.'),
+D('anime',38000,'Kimetsu no Yaiba',2019,4,8.4,'Tanjiro, iblise dönüşen kız kardeşini kurtarmak için iblis avcısı olur.'),
+D('anime',21,'One Piece',1999,1,8.7,'Luffy ve tayfası, efsanevi hazine One Piece\'in peşinde denizleri aşar.')],
+tv:[D('tv',84958,'Loki',2021,2,8.2,'Loki, Zaman Değiştirme Otoritesi\'ne yakalanır ve zaman çizgisini kurtarmak için çalışmaya zorlanır.'),
+D('tv',1396,'Breaking Bad',2008,5,8.9,'Kimya öğretmeni Walter White, kanser teşhisinin ardından uyuşturucu üretimine başlar.'),
+D('tv',66732,'Stranger Things',2016,5,8.6,'Küçük bir kasabada kaybolan bir çocuk, doğaüstü olayların kapısını aralar.'),
+D('tv',71912,'The Witcher',2019,3,8.0,'Canavar avcısı Geralt\'ın kaderi, bir prenses ve bir büyücüyle kesişir.'),
+D('tv',70523,'Dark',2017,3,8.4,'Kaybolan çocuklar, Alman bir kasabanın nesiller boyu süren sırlarını ortaya çıkarır.'),
+D('tv',82856,'The Mandalorian',2019,3,8.5,'Yalnız bir ödül avcısı, galaksinin uzak köşelerinde gizemli bir çocuğu korur.')],
+movie:[D('movie',27205,'Inception',2010,1,8.4,'Bir hırsız, rüyalar aracılığıyla zihinlere fikir yerleştirme görevi alır.'),
+D('movie',157336,'Interstellar',2014,1,8.4,'Bir grup astronot, insanlığa yeni bir yuva bulmak için solucan deliğinden geçer.'),
+D('movie',496243,'Parazit',2019,1,8.5,'Yoksul bir aile, zengin bir ailenin hayatına yavaş yavaş sızar.'),
+D('movie',155,'Kara Şövalye',2008,1,8.5,'Batman, Gotham\'ı kaosa sürükleyen Joker ile yüzleşir.'),
+D('movie',129,'Ruhların Kaçışı',2001,1,8.5,'Küçük Chihiro, ruhlar dünyasında ailesini kurtarmak için çalışır.'),
+D('movie',693134,'Dune: Part Two',2024,1,8.2,'Paul Atreides, Arrakis\'te intikam ve kader arasında seçim yapar.')]
 };
-const STOPAJ_ORANI = 0.01, KDV_BOLEN = 1.10;
+(function(){
+const A=(type,id,title,year,seasons,score,alias,overview)=>{const o=D(type,id,title,year,seasons,score,overview);o.alias=alias;DEMO[type].push(o)};
+A('movie',617126,'Fantastik Dörtlü: İlk Adımlar',2025,1,7.2,'fantastik 4 fantastic four first steps fantastik dortlu','Marvel\'ın ilk ailesi, retro-fütüristik bir dünyada Galactus tehdidiyle yüzleşir.');
+A('movie',9738,'Fantastik Dörtlü',2005,1,5.7,'fantastik 4 fantastic four fantastik dortlu','Uzay radyasyonuyla karşılaşan dört kişi olağanüstü güçler kazanır.');
+A('movie',1979,'Fantastik Dörtlü: Gümüş Sörfçünün Yükselişi',2007,1,5.6,'fantastik 4 fantastic four silver surfer','Fantastik Dörtlü, dünyayı tehdit eden Gümüş Sörfçü ile karşılaşır.');
+A('movie',166424,'Fantastik 4',2015,1,4.3,'fantastik dortlu fantastic four','Dört genç, boyutlar arası bir deney sonucu sıradışı güçlere kavuşur.');
+A('movie',299534,'Avengers: Endgame',2019,1,8.3,'yenilmezler son oyun','Yenilmezler, Thanos\'un yok ettiklerini geri getirmek için son hamlelerini yapar.');
+A('movie',634649,'Spider-Man: No Way Home',2021,1,8.0,'orumcek adam eve donus yok','Peter Parker\'ın kimliği ifşa olunca çoklu evren kapıları aralanır.');
+A('movie',120,'Yüzüklerin Efendisi: Yüzük Kardeşliği',2001,1,8.4,'lord of the rings fellowship','Bir hobbit, Tek Yüzük\'ü yok etmek için tehlikeli bir yolculuğa çıkar.');
+A('movie',98,'Gladyatör',2000,1,8.2,'gladiator','İhanete uğrayan bir Roma generali, arenada intikam peşindedir.');
+A('movie',475557,'Joker',2019,1,8.1,'joker','Başarısız bir komedyen, Gotham\'da kaosun simgesine dönüşür.');
+A('movie',603,'Matrix',1999,1,8.2,'matrix','Bir bilgisayar korsanı, gerçekliğin bir simülasyon olduğunu keşfeder.');
+A('movie',872585,'Oppenheimer',2023,1,8.1,'oppenheimer','Atom bombasının babası J. Robert Oppenheimer\'ın hikâyesi.');
+A('tv',1399,'Game of Thrones',2011,8,8.4,'taht oyunlari','Westeros\'ta Demir Taht için hanedanlar savaşır.');
+A('tv',60574,'Peaky Blinders',2013,6,8.5,'peaky','Birmingham\'da bir çete lideri Thomas Shelby\'nin yükselişi.');
+A('tv',93405,'Squid Game',2021,3,8.0,'kalamar oyunu','Borçlu insanlar, ölümcül çocuk oyunlarında dev bir ödül için yarışır.');
+A('tv',76479,'The Boys',2019,4,8.5,'boys','Süper kahramanların karanlık yüzünü ortaya çıkarmak isteyen bir grup.');
+A('tv',119051,'Wednesday',2022,2,8.4,'wednesday addams','Wednesday Addams, esrarengiz bir okulda cinayet gizemini çözer.');
+A('tv',19885,'Sherlock',2010,4,8.5,'sherlock holmes','Modern Londra\'da dahi dedektif Sherlock Holmes ve Dr. Watson.');
+A('tv',1668,'Friends',1994,10,8.4,'arkadaslar','New York\'ta yaşayan altı arkadaşın komik günlük hayatı.');
+A('tv',100088,'The Last of Us',2023,2,8.6,'son bizden','Salgın sonrası dünyada bir adam, genç bir kızı güvenli yere ulaştırır.');
+A('tv',42009,'Black Mirror',2011,7,8.3,'kara ayna','Teknolojinin karanlık yüzünü işleyen bağımsız hikâyeler.');
+A('anime',40748,'Jujutsu Kaisen',2020,3,8.6,'jujutsu','Yuji, lanetli bir nesneyi yutarak büyücüler dünyasına girer.');
+A('anime',11061,'Hunter x Hunter',2011,1,9.0,'hxh','Gon, kayıp babasını bulmak için Hunter olma yolunda ilerler.');
+A('anime',269,'Bleach',2004,1,7.9,'bleach','Ichigo, ölü ruhları yönlendiren bir Shinigami olur.');
+A('anime',813,'Dragon Ball Z',1989,1,8.2,'dragon ball ejderha topu','Goku ve arkadaşları Dünya\'yı güçlü düşmanlara karşı savunur.');
+A('anime',22319,'Tokyo Ghoul',2014,1,7.8,'tokyo gul','Bir öğrenci, ghoul\'a dönüşerek iki dünya arasında kalır.');
+A('anime',31964,'Boku no Hero Academia',2016,7,7.9,'my hero academia kahraman akademisi','Güçsüz doğan Izuku, dünyanın en büyük kahramanı olmayı hedefler.');
+A('anime',1,'Cowboy Bebop',1998,1,8.7,'cowboy bebop','Uzayda yaşayan ödül avcılarının geçmişle hesaplaşması.');
+A('anime',9253,'Steins;Gate',2011,1,9.1,'steins gate','Bir grup arkadaş, geçmişe mesaj gönderme yöntemini keşfeder.');
+A('anime',37521,'Vinland Saga',2019,2,8.7,'vinland saga','Genç bir Viking\'in intikam ve kendini bulma yolculuğu.');
+A('anime',44511,'Chainsaw Man',2022,1,8.4,'testere adam','Borçlu bir genç, şeytan avcısı olarak yeni bir hayata başlar.');
+})();
 
-/* ============ 2) YARDIMCILAR ============ */
-const $ = id => document.getElementById(id);
-const para = n => (Number(n) || 0).toLocaleString("tr-TR", { style: "currency", currency: "TRY" });
-const yuvarla = n => Math.round((n + Number.EPSILON) * 100) / 100;
-// "12.500,50" veya "12500,50" veya "12500.50" -> 12500.5
-function sayi(s) {
-  s = String(s || "").trim().replace(/\s/g, "");
-  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  const n = parseFloat(s);
-  return isNaN(n) ? 0 : n;
-}
-function bugun() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-}
-function tarihStr(d) {
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-}
-let msgTimer;
-function mesaj(tip, metin, kalici) {
-  const m = $("msg");
-  m.className = tip; m.textContent = metin;
-  clearTimeout(msgTimer);
-  if (!kalici) msgTimer = setTimeout(() => { m.className = ""; }, 6000);
-}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+const inAny=k=>S.list.some(i=>i.key===k)?'list':S.done.some(i=>i.key===k)?'done':'';
 
-/* ============ 3) ORANLAR (localStorage) ============ */
-function oranlariYukle() {
-  try {
-    const k = JSON.parse(localStorage.getItem("oranlar"));
-    if (k && k["Trendyol Go"] && k["Yemeksepeti"]) return k;
-  } catch (e) {}
-  return JSON.parse(JSON.stringify(VARSAYILAN));
-}
-let oranlar = oranlariYukle();
-function oranlariFormaYaz() {
-  const f = n => String(n).replace(".", ",");
-  $("ty_kom").value = f(oranlar["Trendyol Go"].kom);
-  $("ty_kur").value = f(oranlar["Trendyol Go"].kur);
-  $("ys_kom").value = f(oranlar["Yemeksepeti"].kom);
-  $("ys_kur").value = f(oranlar["Yemeksepeti"].kur);
-}
-$("oranKaydet").onclick = () => {
-  const yeni = {
-    "Trendyol Go": { kom: sayi($("ty_kom").value), kur: sayi($("ty_kur").value) },
-    "Yemeksepeti": { kom: sayi($("ys_kom").value), kur: sayi($("ys_kur").value) }
-  };
-  for (const p in yeni) for (const k in yeni[p]) {
-    if (yeni[p][k] < 0 || yeni[p][k] > 100) return mesaj("err", "Oranlar 0 ile 100 arasında olmalı.");
+/* Arama (bulanık eşleşme + canlı öneri) */
+const norm=s=>String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/([0-9])([a-z])/g,'$1 $2').replace(/([a-z])([0-9])/g,'$1 $2').trim();
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function score(q,text){
+  const qt=norm(q).split(' ').filter(t=>t.length>=2||/\d/.test(t));
+  if(!qt.length)return null;
+  const words=norm(text).split(' ');let total=0;
+  for(const t of qt){
+    let best=9;
+    for(const w of words){
+      let d;
+      if(w.startsWith(t))d=0;
+      else if(t.length>=3&&w.includes(t))d=.5;
+      else{const lim=t.length<=3?0:t.length<=6?1:2;d=Math.min(lev(t,w),lev(t,w.slice(0,t.length)));if(d>lim)d=9}
+      if(d<best)best=d;
+    }
+    if(best>=9)return null;total+=best;
   }
-  oranlar = yeni;
-  try { localStorage.setItem("oranlar", JSON.stringify(oranlar)); mesaj("ok", "Oranlar kaydedildi."); }
-  catch (e) { mesaj("err", "Oranlar bu tarayıcıda saklanamadı: " + e.message); }
-  onizle();
-};
-$("oranSifirla").onclick = () => {
-  oranlar = JSON.parse(JSON.stringify(VARSAYILAN));
-  try { localStorage.setItem("oranlar", JSON.stringify(oranlar)); } catch (e) {}
-  oranlariFormaYaz(); onizle(); mesaj("ok", "Oranlar varsayılana döndü.");
-};
-
-/* ============ 4) HESAPLAMA ============ */
-function hesapla(platform, brut) {
-  const o = oranlar[platform];
-  const komisyon = brut * (o.kom / 100);
-  const kurye = brut * (o.kur / 100);
-  const stopaj = (brut / KDV_BOLEN) * STOPAJ_ORANI;
-  const net = brut - (komisyon + kurye + stopaj);
-  return {
-    brut: yuvarla(brut), komisyon: yuvarla(komisyon), kurye: yuvarla(kurye),
-    stopaj: yuvarla(stopaj), net: yuvarla(net)
-  };
+  return total;
 }
-function onizle() {
-  const brut = sayi($("brut").value), p = $("platform").value;
-  if (brut <= 0) { $("preview").innerHTML = '<span class="lbl">Brüt tutarı girince kesinti dökümü burada görünür.</span>'; return; }
-  const h = hesapla(p, brut), o = oranlar[p];
-  const satir = (a, b, c) => `<div class="row"><span class="lbl">${a}</span><span>${c ? "−" : ""}${para(b)}</span></div>`;
-  $("preview").innerHTML =
-    satir("Brüt satış", h.brut, false) +
-    satir(`Komisyon (%${String(o.kom).replace(".", ",")})`, h.komisyon, true) +
-    satir(`Kurye (%${String(o.kur).replace(".", ",")})`, h.kurye, true) +
-    satir("Stopaj (%1, KDV hariç)", h.stopaj, true) +
-    `<div class="net"><span>Tahmini net kazanç</span><span>${para(h.net)}</span></div>`;
+function rank(list,q){
+  return list.map(x=>({x,s:score(q,x.title+' '+(x.alias||''))})).filter(o=>o.s!==null)
+    .sort((a,b)=>a.s-b.s||(b.x.score||0)-(a.x.score||0)).map(o=>o.x);
 }
-$("brut").addEventListener("input", onizle);
-$("platform").addEventListener("change", onizle);
-
-/* ============ 5) VERİTABANI (SDK, olmazsa REST) ============ */
-const REST = SUPABASE_URL + "/rest/v1/" + TABLO;
-const HDR = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
-let sdk = null;
-try { if (window.supabase) sdk = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { sdk = null; }
-
-async function restHata(r) {
-  let detay = "";
-  try { const j = await r.json(); detay = j.message || j.hint || JSON.stringify(j); } catch (e) {}
-  return new Error(`HTTP ${r.status}${detay ? " – " + detay : ""}`);
-}
-const DB = {
-  async listele() {
-    if (sdk) {
-      try {
-        const { data, error } = await sdk.from(TABLO).select("*").order("tarih", { ascending: false }).order("id", { ascending: false }).limit(1000);
-        if (error) throw error;
-        return data;
-      } catch (e) { console.warn("SDK hata, REST'e geçiliyor:", e); }
-    }
-    const r = await fetch(REST + "?select=*&order=tarih.desc,id.desc&limit=1000", { headers: HDR });
-    if (!r.ok) throw await restHata(r);
-    return r.json();
-  },
-  async ekle(kayit) {
-    if (sdk) {
-      try {
-        const { error } = await sdk.from(TABLO).insert(kayit);
-        if (error) throw error;
-        return;
-      } catch (e) { console.warn("SDK hata, REST'e geçiliyor:", e); }
-    }
-    const r = await fetch(REST, { method: "POST", headers: { ...HDR, Prefer: "return=minimal" }, body: JSON.stringify(kayit) });
-    if (!r.ok) throw await restHata(r);
-  },
-  async sil(id) {
-    if (sdk) {
-      try {
-        const { error } = await sdk.from(TABLO).delete().eq("id", id);
-        if (error) throw error;
-        return;
-      } catch (e) { console.warn("SDK hata, REST'e geçiliyor:", e); }
-    }
-    const r = await fetch(REST + "?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: HDR });
-    if (!r.ok) throw await restHata(r);
+async function fetchOne(term){
+  if(cat==='anime'){
+    const r=await fetch('https://api.jikan.moe/v4/anime?sfw=true&limit=12&q='+encodeURIComponent(term));
+    if(!r.ok)throw 0;const j=await r.json();
+    return j.data.map(a=>({type:'anime',id:a.mal_id,title:a.title_english||a.title,year:a.year||(a.aired?.prop?.from?.year)||'',
+      overview:a.synopsis||'Özet bulunamadı.',poster:a.images?.jpg?.image_url||'',score:a.score,seasons:1,eps:a.episodes}));
   }
-};
+  const r=await fetch(`https://api.themoviedb.org/3/search/${cat}?api_key=${S.key}&language=tr-TR&query=${encodeURIComponent(term)}`);
+  if(!r.ok)throw 0;const j=await r.json();
+  return j.results.slice(0,12).map(a=>({type:cat,id:a.id,title:a.name||a.title,year:(a.first_air_date||a.release_date||'').slice(0,4),
+    overview:a.overview||'Özet bulunamadı.',poster:a.poster_path?'https://image.tmdb.org/t/p/w185'+a.poster_path:'',score:a.vote_average?+a.vote_average.toFixed(1):null,seasons:1}));
+}
+async function live(q,id){
+  const nq=norm(q),toks=nq.split(' ').filter(t=>t.length>=3).sort((a,b)=>b.length-a.length);
+  const terms=[q];
+  if(toks[0]){terms.push(...toks);for(let l=toks[0].length-1;l>=4;l--)terms.push(toks[0].slice(0,l))}
+  const seen=new Map();let tries=0;
+  for(const t of [...new Set(terms)]){
+    if(id!==reqId||tries++>=5)break;
+    for(const x of await fetchOne(t))if(!seen.has(x.type+x.id))seen.set(x.type+x.id,x);
+    if(seen.size>=6)break;
+  }
+  const all=[...seen.values()],ranked=rank(all,q);
+  return ranked.length?ranked:all.slice(0,12);
+}
+let reqId=0;
+async function search(){
+  const q=$('#q').value.trim(),id=++reqId;
+  if(q.length<2){results=[];$('#results').innerHTML='';$('#note').textContent='';return}
+  $('#note').textContent='Aranıyor…';
+  let out=[],demo=false;
+  try{if(cat==='anime'||S.key)out=await live(q,id);else demo=true}catch(e){demo=true}
+  if(id!==reqId)return;
+  if(demo){out=rank(DEMO[cat],q);
+    $('#note').textContent=cat==='anime'?'Canlı veriye ulaşılamadı, yerleşik katalog gösteriliyor.':'TMDB anahtarı yok: yerleşik katalog gösteriliyor (Ayarlar\'dan anahtar ekleyin).';
+  }else $('#note').textContent=out.length?`${out.length} sonuç`:'';
+  results=out;renderResults();
+}
+function renderResults(){
+  const el=$('#results');
+  if(!results.length){el.innerHTML='<div class="empty">Sonuç bulunamadı.</div>';return}
+  el.innerHTML=results.map((r,i)=>{
+    const k=r.type+':'+r.id,has=inAny(k);
+    return `<div class="card"><div class="poster" style="${r.poster?`background-image:url('${esc(r.poster)}')`:''}">${r.poster?'':ICON[r.type]}</div>
+    <div class="info"><p class="t">${esc(r.title)}</p>
+    <div class="meta">${TL[r.type]} • ${esc(r.year||'—')}${r.score?' • ⭐ '+r.score:''}${r.type==='tv'&&r.seasons>1?' • '+r.seasons+' sezon':''}${r.eps?' • '+r.eps+' bölüm':''}</div>
+    <p class="ov">${esc(r.overview)}</p></div>
+    <button class="add ${has?'ok':''}" data-act="add" data-i="${i}" ${has?'disabled':''} title="Listeye ekle">${has?'Eklendi ✓':'+'}</button></div>`}).join('');
+}
+async function add(i){
+  const r=results[i];if(!r)return;const key=r.type+':'+r.id;if(inAny(key))return;
+  let n=r.seasons||1;
+  if(r.type==='tv'&&S.key){
+    try{const j=await (await fetch(`https://api.themoviedb.org/3/tv/${r.id}?api_key=${S.key}&language=tr-TR`)).json();
+      n=Math.max(1,j.number_of_seasons||(j.seasons||[]).filter(s=>s.season_number>0).length||1)}catch(e){}
+  }
+  S.list.push({key,type:r.type,id:r.id,title:r.title,year:r.year,overview:r.overview,poster:r.poster,score:r.score,seasons:Array(n).fill(false)});
+  save();toast(`"${r.title}" izleme listesine eklendi ✓`);renderAll();
+}
 
-/* ============ 6) ÖZET KARTLARI + TABLO ============ */
-let kayitlar = [];
-function topla(liste) {
-  const t = { brut: 0, net: 0, p: { "Trendyol Go": { brut: 0, net: 0 }, "Yemeksepeti": { brut: 0, net: 0 } } };
-  liste.forEach(k => {
-    const b = Number(k.brut_tutar) || 0, n = Number(k.net_kazanc) || 0;
-    t.brut += b; t.net += n;
-    if (t.p[k.platform]) { t.p[k.platform].brut += b; t.p[k.platform].net += n; }
-  });
-  return t;
-}
-function kartYaz(id, baslik, liste) {
-  const t = topla(liste);
-  const pr = (ad, cls) => `<div class="row"><span><span class="dot ${cls}"></span>${ad}</span><span>${para(t.p[ad].net)} <span class="lbl">/ ${para(t.p[ad].brut)}</span></span></div>`;
-  $(id).innerHTML =
-    `<div class="period">${baslik}</div>
-     <div class="lbl">Net kazanç</div><div class="big">${para(t.net)}</div>
-     <div class="brut"><span class="lbl">Brüt satış</span> <b>${para(t.brut)}</b></div>
-     <div class="lbl" style="margin-bottom:4px">Platform (net / brüt)</div>
-     ${pr("Trendyol Go", "ty")}${pr("Yemeksepeti", "ys")}`;
-}
-function ozetleriYaz() {
-  const bg = bugun();
-  const d7 = new Date(); d7.setDate(d7.getDate() - 6);
-  const haftaBas = tarihStr(d7);
-  const ay = bg.slice(0, 7);
-  kartYaz("c-gun", "Bugün", kayitlar.filter(k => k.tarih === bg));
-  kartYaz("c-hafta", "Son 7 gün", kayitlar.filter(k => k.tarih >= haftaBas && k.tarih <= bg));
-  kartYaz("c-ay", "Bu ay", kayitlar.filter(k => String(k.tarih).slice(0, 7) === ay));
-}
-function tabloYaz() {
-  const tb = $("tbody");
-  if (!kayitlar.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">Henüz kayıt yok. Soldaki formdan ilk cironuzu ekleyin.</td></tr>'; return; }
-  tb.innerHTML = kayitlar.slice(0, 50).map(k => {
-    const kes = (Number(k.komisyon_kesinti) || 0) + (Number(k.kurye_kesinti) || 0) + (Number(k.stopaj_kesinti) || 0);
-    const [y, m, g] = String(k.tarih).split("-");
-    const cls = k.platform === "Trendyol Go" ? "ty" : "ys";
-    return `<tr>
-      <td>${g}.${m}.${y}</td>
-      <td><span class="dot ${cls}"></span>${k.platform}</td>
-      <td>${para(k.brut_tutar)}</td>
-      <td class="ded">−${para(kes)}</td>
-      <td class="net">${para(k.net_kazanc)}</td>
-      <td><button class="del" data-id="${k.id}">Sil</button></td></tr>`;
-  }).join("");
-}
-async function yenile(sessiz) {
-  try {
-    kayitlar = await DB.listele();
-    ozetleriYaz(); tabloYaz();
-    if (!sessiz) mesaj("ok", `${kayitlar.length} kayıt yüklendi.`);
-  } catch (e) {
-    mesaj("err", "Kayıtlar okunamadı: " + e.message + ". İnternet bağlantınızı ve Supabase tablo/RLS ayarlarını kontrol edin.", true);
+/* Liste işlemleri */
+const find=k=>S.list.find(i=>i.key===k);
+function checkDone(it){
+  if(it.seasons.every(Boolean)){
+    S.list=S.list.filter(i=>i!==it);S.done.unshift(it);toast(`"${it.title}" İzlenenler'e taşındı ✅`);
   }
 }
+function actions(a,el){
+  const k=el.dataset.key,i=+el.dataset.i,it=k&&find(k);
+  switch(a){
+    case 'theme':S.theme=S.theme==='dark'?'light':'dark';break;
+    case 'tab':showTab(el.dataset.v);return;
+    case 'cat':cat=el.dataset.v;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b===el));results=[];$('#results').innerHTML='';$('#note').textContent='';if($('#q').value.trim().length>=2)search();return;
+    case 'search':search();return;
+    case 'add':add(i);return;
+    case 'up':{const x=S.list.findIndex(z=>z.key===k);if(x>0)[S.list[x-1],S.list[x]]=[S.list[x],S.list[x-1]];break}
+    case 'down':{const x=S.list.findIndex(z=>z.key===k);if(x>=0&&x<S.list.length-1)[S.list[x+1],S.list[x]]=[S.list[x],S.list[x+1]];break}
+    case 'rm':S.list=S.list.filter(z=>z.key!==k);toast('Listeden kaldırıldı');break;
+    case 'all':if(it){it.seasons=it.seasons.map(()=>el.checked);checkDone(it)}break;
+    case 'season':if(it){it.seasons[+el.dataset.s]=el.checked;checkDone(it)}break;
+    case 'plus':if(it){it.seasons.push(false)}break;
+    case 'minus':if(it&&it.seasons.length>1)it.seasons.pop();break;
+    case 'restore':{const x=S.done.find(z=>z.key===k);if(x){S.done=S.done.filter(z=>z!==x);x.seasons=x.seasons.map(()=>false);S.list.push(x);toast('İzleme listesine geri alındı')}break}
+    case 'rmdone':S.done=S.done.filter(z=>z.key!==k);toast('Silindi');break;
+  }
+  save();renderAll();
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='INPUT'&&el.type==='checkbox')return;actions(el.dataset.act,el)});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.act&&el.type==='checkbox')actions(el.dataset.act,el)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(window._d);search()}});
+$('#q').addEventListener('input',()=>{clearTimeout(window._d);window._d=setTimeout(search,280)});
+$('#key').addEventListener('change',e=>{S.key=e.target.value.trim();save();toast('Anahtar kaydedildi')});
 
-/* ============ 7) KAYDET / SİL ============ */
-$("kaydet").onclick = async () => {
-  const brut = sayi($("brut").value), tarih = $("tarih").value, platform = $("platform").value;
-  if (!tarih) return mesaj("err", "Lütfen bir tarih seçin.");
-  if (brut <= 0) return mesaj("err", "Brüt satış tutarı sıfırdan büyük olmalı.");
-  const h = hesapla(platform, brut);
-  const btn = $("kaydet"); btn.disabled = true; btn.textContent = "Kaydediliyor…";
-  try {
-    await DB.ekle({
-      tarih, platform, brut_tutar: h.brut, komisyon_kesinti: h.komisyon,
-      kurye_kesinti: h.kurye, stopaj_kesinti: h.stopaj, net_kazanc: h.net
-    });
-    $("brut").value = ""; onizle();
-    await yenile(true);
-    mesaj("ok", `Kaydedildi: ${platform}, brüt ${para(h.brut)}, net ${para(h.net)}.`);
-  } catch (e) {
-    mesaj("err", "Kayıt eklenemedi: " + e.message, true);
-  } finally { btn.disabled = false; btn.textContent = "Kaydet"; }
-};
-$("tbody").addEventListener("click", async e => {
-  const b = e.target.closest(".del"); if (!b) return;
-  if (!confirm("Bu kayıt silinsin mi?")) return;
-  b.disabled = true;
-  try { await DB.sil(b.dataset.id); await yenile(true); mesaj("ok", "Kayıt silindi."); }
-  catch (err) { b.disabled = false; mesaj("err", "Kayıt silinemedi: " + err.message, true); }
-});
-
-/* ============ 8) BAŞLAT ============ */
-$("tarih").value = bugun();
-oranlariFormaYaz();
-yenile();
+/* Render */
+function showTab(v){
+  ['search','list','done'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
+function poster(it){return `<div class="poster" style="${it.poster?`background-image:url('${esc(it.poster)}')`:''}">${it.poster?'':ICON[it.type]}</div>`}
+function listCard(it,idx){
+  const multi=it.type!=='movie',all=it.seasons.every(Boolean);
+  const seas=multi?`<div class="seas">${it.seasons.map((s,n)=>`<label><input type="checkbox" data-act="season" data-key="${esc(it.key)}" data-s="${n}" ${s?'checked':''}>Sezon ${n+1}</label>`).join('')}</div>`:'';
+  return `<div class="card ${idx===0?'next':''}">${poster(it)}<div class="info">
+  ${idx===0?'<span class="badge">▶ Sıradaki / İlk İzlenecek</span>':''}
+  <p class="t">${idx+1}. ${esc(it.title)}</p>
+  <div class="meta">${TL[it.type]} • ${esc(it.year||'—')}${it.score?' • ⭐ '+it.score:''}${multi?' • '+it.seasons.length+' sezon':''}</div>
+  <p class="ov">${esc(it.overview)}</p>${seas}
+  <div class="row">
+    <label class="main-chk"><input type="checkbox" data-act="all" data-key="${esc(it.key)}" ${all?'checked':''}>${multi?'Tümünü izledim':'İzledim'}</label>
+    <button data-act="up" data-key="${esc(it.key)}" ${idx===0?'disabled':''}>↑ Yukarı</button>
+    <button data-act="down" data-key="${esc(it.key)}" ${idx===S.list.length-1?'disabled':''}>↓ Aşağı</button>
+    ${it.type==='anime'?`<button data-act="minus" data-key="${esc(it.key)}">− Sezon</button><button data-act="plus" data-key="${esc(it.key)}">+ Sezon</button>`:''}
+    <button data-act="rm" data-key="${esc(it.key)}" style="color:var(--dg)">🗑</button>
+  </div></div></div>`;
+}
+function renderAll(){
+  document.documentElement.dataset.theme=S.theme;
+  $('#cl').textContent=S.list.length;$('#cd').textContent=S.done.length;
+  $('#list').innerHTML=S.list.length?S.list.map(listCard).join(''):'<div class="empty">İzleme listeniz boş. "Ara" sekmesinden içerik ekleyin.</div>';
+  $('#done').innerHTML=S.done.length?S.done.map(it=>`<div class="card">${poster(it)}<div class="info">
+    <p class="t">${esc(it.title)}</p><div class="meta">${TL[it.type]} • ${esc(it.year||'—')}${it.type!=='movie'?' • '+it.seasons.length+' sezon':''}</div>
+    <div class="row"><button data-act="restore" data-key="${esc(it.key)}">↩ Listeye geri al</button><button data-act="rmdone" data-key="${esc(it.key)}" style="color:var(--dg)">🗑</button></div></div></div>`).join(''):'<div class="empty">Henüz izlediğiniz bir içerik yok.</div>';
+  if(results.length)renderResults();
+}
+$('#key').value=S.key;renderAll();
 </script>
 </body>
 </html>
